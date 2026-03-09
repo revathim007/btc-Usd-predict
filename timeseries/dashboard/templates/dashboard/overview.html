@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">BTCUSD Forecasting Dashboard Overview</h1>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card-stat blue-card">
+            <h3>Latest Prediction</h3>
+            <h1>$ {{ latest_prediction }}</h1>
+            <p class="mb-0">Predicted next 1 day BTCUSD close</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-stat green-card">
+            <h3>Best Model Accuracy</h3>
+            <h1>{{ model_accuracy }}</h1>
+            <p class="mb-0">Based on lowest MSE</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-stat cyan-card">
+            <h3>Registered Model Versions</h3>
+            <h1>{{ latest_versions|length }}</h1>
+            <p class="mb-0">Versions in MLflow Registry</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-8">
+        <div class="table-card">
+            <div class="card-header-custom">Recent Experiment Runs</div>
+            <div class="card-body-custom">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Run ID</th>
+                                <th>Start Time</th>
+                                <th>Model Type</th>
+                                <th>MSE</th>
+                                <th>MAE</th>
+                                <th>Latest Prediction</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for run in runs %}
+                            <tr>
+                                <td>{{ run.run_id|truncatechars:10 }}</td>
+                                <td>{{ run.start_time }}</td>
+                                <td>{{ run.model_type }}</td>
+                                <td>
+                                    {% if run.mse is not None %}
+                                        {{ run.mse|floatformat:6 }}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if run.mae is not None %}
+                                        {{ run.mae|floatformat:6 }}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if run.latest_prediction is not None %}
+                                        $ {{ run.latest_prediction|floatformat:2 }}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                                <td>{{ run.status }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7">No experiment runs found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="plain-card">
+            <div class="card-header-custom">Model Registry Status</div>
+            <div class="card-body-custom">
+                {% if latest_versions %}
+                    <ul class="mb-0">
+                        {% for version in latest_versions %}
+                            <li>
+                                Version {{ version.version }} - {{ version.current_stage }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="mb-0">No registered versions yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="plain-card mt-4">
+    <div class="card-header-custom">Model Comparison</div>
+    <div class="card-body-custom">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>MSE</th>
+                        <th>MAE</th>
+                        <th>Next 1 Day Prediction</th>
+                        <th>Run ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for model in model_results %}
+                    <tr>
+                        <td>{{ model.name }}</td>
+                        <td>
+                            {% if model.mse is not None %}
+                                {{ model.mse|floatformat:6 }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if model.mae is not None %}
+                                {{ model.mae|floatformat:6 }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if model.latest_prediction is not None %}
+                                $ {{ model.latest_prediction|floatformat:2 }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ model.run_id|truncatechars:10 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No model comparison data found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="plain-card mt-4">
+    <div class="card-header-custom">BTCUSD Price Forecast Visualization</div>
+    <div class="card-body-custom">
+        {% if chart_div %}
+            {{ chart_div|safe }}
+        {% else %}
+            <p class="mb-0">No chart data available yet. Run training first so MLflow logs actual and predicted values.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

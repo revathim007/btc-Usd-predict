@@ -1,0 +1,30 @@
+artifact_path: file:///D:/Revathi/Biz Metric Internship/Python/FSD/DAY 8 ML flow/timeseries/mlruns/905888497139290081/models/m-2cc43d90ec954e2da036bb9f2911f660/artifacts
+flavors:
+  python_function:
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.tensorflow
+    python_version: 3.11.9
+  tensorflow:
+    code: null
+    data: data
+    keras_version: 2.20.0
+    model_type: keras
+    save_format: tf
+is_signature_from_type_hint: false
+mlflow_version: 3.10.1
+model_id: m-2cc43d90ec954e2da036bb9f2911f660
+model_size_bytes: 433868
+model_uuid: m-2cc43d90ec954e2da036bb9f2911f660
+prompts: null
+run_id: 9a12ccfc62544deba74d5c89b68cda43
+signature:
+  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1, 60,
+    5]}}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float32", "shape": [-1,
+    1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-03-06 10:49:36.613432'

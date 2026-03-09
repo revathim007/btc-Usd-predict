@@ -1,0 +1,10 @@
+artifact_location: file:///D:/Revathi/Biz Metric Internship/Python/FSD/DAY 8 ML flow/timeseries/mlruns/905888497139290081/models/m-2d406da473ef454ca99efe8dc40d4a95/artifacts
+creation_timestamp: 1772794187469
+experiment_id: '905888497139290081'
+last_updated_timestamp: 1772794195390
+model_id: m-2d406da473ef454ca99efe8dc40d4a95
+model_type: null
+name: model
+source_run_id: 9a12ccfc62544deba74d5c89b68cda43
+status: 2
+status_message: null
