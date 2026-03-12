@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">BTCUSD Data Drift Monitoring</h1>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card-stat {% if drift_detected %}red-card{% else %}green-card{% endif %}">
+            <h3>Drift Status</h3>
+            <h1>{% if drift_detected %}Drift Detected{% else %}Stable{% endif %}</h1>
+            <p class="mb-0">Based on recent 24h vs baseline distribution</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-stat blue-card">
+            <h3>Drift Magnitude</h3>
+            <h1>{{ drift_magnitude|floatformat:4 }}</h1>
+            <p class="mb-0">Mean difference ratio</p>
+        </div>
+    </div>
+</div>
+
+<div class="plain-card">
+    <div class="card-header-custom">Drift Visualization (Rolling Mean vs Baseline)</div>
+    <div class="card-body-custom">
+        {% if chart_div %}
+            {{ chart_div|safe }}
+        {% else %}
+            <p class="mb-0">No data available for drift analysis.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="plain-card mt-4">
+    <div class="card-header-custom">Technical Indicators Distribution</div>
+    <div class="card-body-custom">
+        <p>Recent data shifts in key indicators used for BTC forecasting.</p>
+        <ul>
+            <li><strong>Current MA7:</strong> $ {{ current_ma7|floatformat:2 }}</li>
+            <li><strong>Baseline MA7:</strong> $ {{ baseline_ma7|floatformat:2 }}</li>
+            <li><strong>Volatility Shift:</strong> {{ vol_shift|floatformat:2 }}%</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
